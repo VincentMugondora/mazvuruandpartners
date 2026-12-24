@@ -1,0 +1,100 @@
+---
+const whatsappUrl =
+  'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+
+const services = [
+  {
+    title: 'General GP Services',
+    icon: 'medical_services',
+    description: 'Primary healthcare, acute illness diagnosis, and chronic condition management.',
+    highlighted: true,
+  },
+  {
+    title: 'Medical Consultations',
+    icon: 'clinical_notes',
+    description: 'Thorough one-on-one evaluations with Dr Mercy Mazvuru for physical & mental health.',
+    highlighted: false,
+  },
+  {
+    title: 'Medical Examinations',
+    icon: 'fact_check',
+    description: 'Pre-employment, school, insurance, and annual preventive wellness checks.',
+    highlighted: false,
+  },
+  {
+    title: 'Yellow Fever Vaccination',
+    icon: 'vaccines',
+    description: 'Authorized travel immunization with International Certificate of Vaccination.',
+    highlighted: false,
+  },
+];
+---
+
+<section id="services" class="py-8 sm:py-14 bg-canvas border-t border-border lg:border-t-0 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
+    <!-- Left Editorial Column -->
+    <div class="lg:col-span-5 flex flex-col items-start">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-soft lg:bg-transparent lg:px-0 lg:py-0 text-[11px] sm:text-[12px] font-semibold text-primary mb-2.5 lg:mb-2">
+        <span>Our Services</span>
+        <span class="material-symbols-outlined text-[14px] sm:text-[15px]" aria-hidden="true">spark</span>
+      </div>
+      <h2 class="text-[22px] sm:text-[32px] font-bold leading-snug tracking-tight text-ink mb-2.5 sm:mb-4">
+        General medical &amp; GP care for every need
+      </h2>
+      <p class="text-[13px] sm:text-[14px] leading-relaxed text-muted mb-4 sm:mb-6 max-w-sm">
+        Calm, unhurried primary healthcare at No 3 Dungarvan West Rd, right next to Sam Levy's Village in Borrowdale.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="#book-appointment"
+          class="inline-flex items-center gap-2 text-[12px] font-semibold text-ink border-b border-border-strong pb-1 hover:text-primary hover:border-primary transition-colors"
+        >
+          <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary inline-block"></span>
+          <span>Book Appointment</span>
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-whatsapp border-b border-whatsapp/40 pb-1 hover:border-whatsapp transition-colors"
+        >
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chat</span>
+          <span>Book on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right 2x2 Service Cards Grid -->
+    <div class="lg:col-span-7 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:gap-4">
+      {
+        services.map((service) => (
+          <div
+            class={`bg-surface sm:bg-canvas border ${
+              service.highlighted ? 'border-border-strong' : 'border-border'
+            } rounded-2xl p-3.5 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-3 hover:border-primary transition-colors`}
+          >
+            <div class="flex flex-col gap-2 sm:gap-3">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  {service.icon}
+                </span>
+              </div>
+              <h3 class="text-[14px] sm:text-[15px] font-bold leading-snug text-ink">{service.title}</h3>
+              <p class="text-[11px] sm:text-[12px] leading-relaxed text-muted">{service.description}</p>
+            </div>
+            <a
+              href="#book-appointment"
+              data-book-service={service.title}
+              class="service-book-link inline-flex items-center gap-1 text-[11px] sm:text-[12px] font-semibold text-primary hover:underline pt-1"
+            >
+              <span>Book Appointment</span>
+              <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">
+                arrow_forward
+              </span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
