@@ -1,0 +1,210 @@
+---
+import Header from './Header.astro';
+
+const whatsappUrl =
+  'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+---
+
+<div id="home" class="relative overflow-x-clip bg-canvas">
+  <!-- Subtle Top-Left Decorative Ring (Desktop) -->
+  <div
+    class="hidden lg:block absolute top-24 left-12 w-24 h-24 rounded-full border-[14px] border-aqua/25 pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+
+  <!-- Right-Side Slanted Aqua-Mint Backdrop Shape (Desktop) -->
+  <div class="hidden lg:block absolute top-0 right-0 w-[52%] h-full pointer-events-none" aria-hidden="true">
+    <svg
+      class="w-full h-full"
+      viewBox="0 0 720 640"
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M0 0H720V548L130 618C100 622 76 598 70 568L0 0Z" fill="#72DDD2"></path>
+      <circle cx="185" cy="210" r="64" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="18"></circle>
+      <circle cx="670" cy="88" r="56" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="18"></circle>
+    </svg>
+  </div>
+
+  <Header />
+
+  <!-- Hero Section -->
+  <section class="relative z-20 pt-4 pb-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
+      <!-- Left Column: Status Pill (Mobile), Headline, Subcopy, Mobile Portrait Card, CTAs & Trust Strip -->
+      <div class="lg:col-span-6 flex flex-col items-start">
+        <!-- Mobile Status Pill -->
+        <div class="lg:hidden inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-mint-pill text-mint-ink text-[11px] font-semibold mb-3.5">
+          <span class="w-2 h-2 rounded-full bg-whatsapp inline-block"></span>
+          <span>Accepting Patients &bull; Borrowdale</span>
+        </div>
+
+        <h1 class="text-[28px] min-[390px]:text-[32px] sm:text-[42px] lg:text-[48px] font-bold leading-tight tracking-tight text-ink mb-2.5 sm:mb-4 lg:mb-5 text-balance">
+          Putting your health first with <span class="text-teal lg:text-ink">empathy &amp; care</span>
+        </h1>
+
+        <p class="text-[13px] sm:text-[15px] leading-relaxed text-body max-w-md mb-5 sm:mb-7 lg:mb-8 text-pretty">
+          Led by Dr Mercy Mazvuru (MBChB UZ, BSc Hons Psychology UZ), Borrowdale Medical Practice provides unhurried GP consultations, medical exams, and yellow fever vaccinations next to Sam Levy's Village.
+        </p>
+
+        <!-- Mobile & Tablet Portrait Card with Docked Doctor Bar (< lg) -->
+        <div class="lg:hidden w-full relative rounded-3xl overflow-hidden bg-aqua border border-border mb-5 sm:mb-7">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full border-[12px] border-white/25 pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-14 left-3 w-14 h-14 rounded-full border-[8px] border-white/20 pointer-events-none" aria-hidden="true"></div>
+          <img
+            src="/images/borrowdale_hero_team_mint.jpg"
+            alt="Dr Mercy Mazvuru and medical team at Borrowdale Medical Practice"
+            class="w-full h-56 min-[390px]:h-64 sm:h-80 object-cover object-top relative z-10 pt-2"
+          />
+          <div class="relative z-20 bg-canvas/95 border-t border-border px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img
+                src="/images/mc_avatar_1.jpg"
+                alt="Dr Mercy Mazvuru"
+                class="w-8 h-8 rounded-full object-cover border border-border shrink-0"
+              />
+              <div class="leading-tight min-w-0">
+                <p class="text-[12px] font-bold text-ink truncate">Dr Mercy Mazvuru</p>
+                <p class="text-[10px] text-muted mt-0.5 truncate">No 3 Dungarvan West Rd</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-soft text-teal text-[10px] font-semibold shrink-0">
+              Same-Day Care
+            </span>
+          </div>
+        </div>
+
+        <!-- Mobile Action Stack (< sm) -->
+        <div class="w-full flex sm:hidden flex-col gap-2.5 mb-5">
+          <a
+            href="#book-appointment"
+            class="w-full inline-flex items-center justify-center gap-1.5 bg-teal text-white text-[13px] font-semibold py-3.5 px-4 rounded-full hover:bg-teal-hover transition-colors"
+          >
+            <span>Book Appointment</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <div class="grid grid-cols-1 min-[340px]:grid-cols-2 gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 bg-whatsapp text-white text-[11px] font-semibold py-3 px-2.5 rounded-full whitespace-nowrap hover:bg-whatsapp-hover transition-colors"
+            >
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chat</span>
+              <span>Book on WhatsApp</span>
+            </a>
+            <a
+              href="tel:0785621528"
+              class="inline-flex items-center justify-center gap-1.5 bg-surface border border-border-strong text-ink text-[11px] font-semibold py-3 px-2.5 rounded-full whitespace-nowrap hover:border-teal hover:text-teal transition-colors tabular-nums"
+            >
+              <span class="material-symbols-outlined text-[14px] text-teal" aria-hidden="true">call</span>
+              <span>0785 621 528</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tablet & Desktop CTAs (sm+) -->
+        <div class="hidden sm:flex flex-wrap items-center gap-5 mb-10 lg:mb-12">
+          <a
+            href="#book-appointment"
+            class="inline-flex items-center justify-center bg-teal text-white text-[13px] font-semibold px-7 py-3.5 rounded-full hover:bg-teal-hover transition-colors"
+          >
+            Book Appointment
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 text-[13px] font-semibold text-whatsapp hover:text-whatsapp-hover transition-colors"
+          >
+            <span class="w-10 h-10 rounded-full bg-mint-soft border border-mint-pill text-whatsapp flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            </span>
+            <span>Book on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Mobile 3-Column Trust Strip (< sm) -->
+        <div class="w-full grid sm:hidden grid-cols-3 divide-x divide-border bg-surface border border-border rounded-2xl py-2.5 px-1">
+          <div class="flex flex-col items-center text-center gap-1 px-1">
+            <div class="w-8 h-8 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">stethoscope</span>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[11px] font-bold text-ink">Dr. Mazvuru</p>
+              <p class="text-[10px] font-medium text-muted">MBChB (UZ)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center text-center gap-1 px-1">
+            <div class="w-8 h-8 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[11px] font-bold text-ink">MDPCZ</p>
+              <p class="text-[10px] font-medium text-muted">Registered</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center text-center gap-1 px-1">
+            <div class="w-8 h-8 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">vaccines</span>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[11px] font-bold text-ink">Yellow Fever</p>
+              <p class="text-[10px] font-medium text-muted">Authorized</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tablet & Desktop 3-Item Circular Icon Highlight Strip (sm+) -->
+        <div class="hidden sm:grid w-full grid-cols-3 gap-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">stethoscope</span>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[15px] font-bold text-ink">Dr. Mazvuru</p>
+              <p class="text-[11px] font-medium text-muted mt-0.5">MBChB (UZ)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[15px] font-bold text-ink">MDPCZ</p>
+              <p class="text-[11px] font-medium text-muted mt-0.5">Registered</p>
+            </div>
+          </div>
+
+          <a href="tel:0785621528" class="flex items-center gap-3 group">
+            <div class="w-11 h-11 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[15px] font-bold text-ink group-hover:text-teal transition-colors tabular-nums">
+                0785 621 528
+              </p>
+              <p class="text-[11px] font-medium text-muted mt-0.5">Borrowdale</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Desktop Right Column: Studio Portrait Blended on Aqua-Mint Backdrop (lg+) -->
+      <div class="hidden lg:flex lg:col-span-6 justify-end">
+        <div class="w-full max-w-lg rounded-bl-[44px] overflow-hidden bg-aqua">
+          <img
+            src="/images/borrowdale_hero_team_mint.jpg"
+            alt="Dr Mercy Mazvuru and medical team at Borrowdale Medical Practice"
+            class="w-full h-[420px] object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
