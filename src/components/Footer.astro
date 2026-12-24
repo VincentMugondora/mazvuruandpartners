@@ -1,0 +1,96 @@
+---
+const whatsappUrl =
+  'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+---
+
+<footer id="contact" class="mt-4 sm:mt-8 border-t border-border bg-surface pt-8 sm:pt-14 pb-8 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-8 sm:pb-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-5 flex flex-col gap-2.5 sm:gap-3">
+        <a href="#home" class="inline-flex items-center gap-2.5 text-ink">
+          <div class="w-9 h-9 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="text-[15px] font-bold tracking-tight text-ink">Borrowdale Medical</span>
+            <span class="text-[10px] font-semibold tracking-wider text-muted mt-0.5">GP &amp; TRAVEL CLINIC</span>
+          </div>
+        </a>
+        <p class="text-[12px] leading-relaxed text-muted max-w-xs">
+          Led by Dr Mercy Mazvuru (MBChB UZ, BSc Hons Psychology UZ, Registered MDPCZ), offering general GP services, consultations, medical exams, and yellow fever vaccinations next to Sam Levy's Village.
+        </p>
+      </div>
+
+      <!-- Practice & Services Links (Side-by-Side 2-Col on Mobile, Individual Grid Columns on Desktop) -->
+      <div class="grid grid-cols-2 gap-6 lg:contents">
+        <div class="lg:col-span-2 flex flex-col gap-2 sm:gap-2.5">
+          <h3 class="text-[12px] sm:text-[13px] font-bold uppercase sm:normal-case tracking-wider sm:tracking-normal text-ink mb-0.5 sm:mb-1">
+            Practice
+          </h3>
+          <a href="#home" class="text-[12px] text-body hover:text-primary transition-colors">Home</a>
+          <a href="#services" class="text-[12px] text-body hover:text-primary transition-colors">Services</a>
+          <a href="#doctor" class="text-[12px] text-body hover:text-primary transition-colors">Doctor</a>
+          <a href="#about" class="text-[12px] text-body hover:text-primary transition-colors">About</a>
+          <a href="#location" class="text-[12px] text-body hover:text-primary transition-colors">Location</a>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-2 sm:gap-2.5">
+          <h3 class="text-[12px] sm:text-[13px] font-bold uppercase sm:normal-case tracking-wider sm:tracking-normal text-ink mb-0.5 sm:mb-1">
+            Services
+          </h3>
+          <a href="#services" class="text-[12px] text-body hover:text-primary transition-colors">General GP Services</a>
+          <a href="#services" class="text-[12px] text-body hover:text-primary transition-colors">Medical Consultations</a>
+          <a href="#services" class="text-[12px] text-body hover:text-primary transition-colors">Medical Examinations</a>
+          <a href="#services" class="text-[12px] text-body hover:text-primary transition-colors">Yellow Fever Clinic</a>
+          <a href="#book-appointment" class="text-[12px] font-semibold text-primary hover:underline">Book Appointment</a>
+        </div>
+      </div>
+
+      <!-- Contact Details (Card on Mobile, Clean Column on Desktop) -->
+      <div class="lg:col-span-3 bg-canvas border border-border rounded-2xl p-4 sm:bg-transparent sm:border-0 sm:rounded-none sm:p-0 flex flex-col gap-2.5">
+        <h3 class="text-[12px] sm:text-[13px] font-bold uppercase sm:normal-case tracking-wider sm:tracking-normal text-ink mb-0.5 sm:mb-1">
+          Get in Touch
+        </h3>
+        <a
+          href="tel:0785621528"
+          class="inline-flex items-center gap-2 text-[12px] font-semibold sm:font-normal text-ink sm:text-body hover:text-primary transition-colors tabular-nums"
+        >
+          <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">call</span>
+          <span>0785 621 528</span>
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-[12px] font-semibold text-whatsapp hover:underline"
+        >
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat</span>
+          <span>Book on WhatsApp</span>
+        </a>
+        <a
+          href="mailto:bmpsurgery@gmail.com"
+          class="inline-flex items-center gap-2 text-[12px] text-body hover:text-primary transition-colors break-all"
+        >
+          <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">mail</span>
+          <span>bmpsurgery@gmail.com</span>
+        </a>
+        <span class="inline-flex items-start gap-2 text-[12px] text-body">
+          <span class="material-symbols-outlined text-[15px] text-primary mt-0.5 shrink-0" aria-hidden="true">
+            location_on
+          </span>
+          <span>No 3 Dungarvan West Rd (next to Sam Levy's Village), Borrowdale</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="border-t border-border pt-4 sm:pt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-1 sm:gap-4 text-[11px] text-muted">
+      <span>&copy; 2026 Borrowdale Medical Practice. All Rights Reserved.</span>
+      <span class="sm:hidden">MDPCZ Registered &bull; Dr Mercy Mazvuru</span>
+      <div class="hidden sm:flex items-center gap-6">
+        <span>MDPCZ Registered</span>
+        <span>Dr Mercy Mazvuru</span>
+      </div>
+    </div>
+  </div>
+</footer>
