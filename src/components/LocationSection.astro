@@ -1,0 +1,159 @@
+---
+const whatsappUrl =
+  'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+---
+
+<section id="location" class="py-6 sm:py-12 bg-canvas scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-8">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-soft lg:bg-transparent lg:px-0 lg:py-0 text-[11px] sm:text-[12px] font-semibold text-primary mb-2">
+          <span>Location &amp; Directions</span>
+          <span class="material-symbols-outlined text-[14px] sm:text-[15px]" aria-hidden="true">location_on</span>
+        </div>
+        <h2 class="text-[22px] sm:text-[32px] font-bold leading-snug tracking-tight text-ink">
+          Visit Borrowdale Medical Practice
+        </h2>
+      </div>
+      <p class="text-[13px] text-muted max-w-sm">
+        Easy access and patient parking right next to Sam Levy's Village in Borrowdale.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+      <!-- Address, Contact & Clinic Details Card (below map on mobile, left on desktop) -->
+      <div class="order-2 lg:order-1 lg:col-span-5 bg-surface border border-border rounded-3xl p-4 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6">
+        <div class="flex flex-col gap-3.5 sm:gap-5">
+          <div class="flex items-start gap-3 sm:gap-3.5">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-aqua lg:bg-primary/10 text-teal lg:text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] sm:text-[19px]" aria-hidden="true">location_on</span>
+            </div>
+            <div>
+              <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted mb-0.5 sm:mb-1">
+                Clinic Address
+              </p>
+              <p class="text-[13px] sm:text-[15px] font-bold text-ink">No 3 Dungarvan West Road</p>
+              <p class="text-[11px] sm:text-[13px] text-body mt-0.5">Next to Sam Levy's Village, Borrowdale</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 sm:gap-3.5 pt-3 sm:pt-4 border-t border-border">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-aqua lg:bg-primary/10 text-teal lg:text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] sm:text-[19px]" aria-hidden="true">call</span>
+            </div>
+            <div>
+              <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted mb-0.5 sm:mb-1">
+                Phone &amp; Appointments
+              </p>
+              <a
+                href="tel:0785621528"
+                class="text-[13px] sm:text-[15px] font-bold text-ink hover:text-primary transition-colors tabular-nums"
+              >
+                0785 621 528
+              </a>
+              <p class="text-[11px] sm:text-[12px] text-muted mt-0.5">General GP, medical exams &amp; yellow fever</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 sm:gap-3.5 pt-3 sm:pt-4 border-t border-border">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-aqua lg:bg-primary/10 text-teal lg:text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] sm:text-[19px]" aria-hidden="true">mail</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted mb-0.5 sm:mb-1">
+                Email
+              </p>
+              <a
+                href="mailto:bmpsurgery@gmail.com"
+                class="text-[13px] sm:text-[14px] font-semibold text-ink hover:text-primary transition-colors break-all"
+              >
+                bmpsurgery@gmail.com
+              </a>
+              <p class="text-[11px] sm:text-[12px] text-muted mt-0.5">Dr Mercy Mazvuru &bull; MDPCZ Registered</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-1 sm:pt-2">
+          <a
+            href="#book-appointment"
+            class="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-primary text-white text-[11px] sm:text-[12px] font-semibold px-3 sm:px-5 py-3 rounded-full whitespace-nowrap hover:bg-primary-hover transition-colors"
+          >
+            <span>Book Appointment</span>
+            <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-whatsapp text-white text-[11px] sm:text-[12px] font-semibold px-3 sm:px-5 py-3 rounded-full whitespace-nowrap hover:bg-whatsapp-hover transition-colors"
+          >
+            <span class="material-symbols-outlined text-[13px] sm:text-[15px]" aria-hidden="true">chat</span>
+            <span>Book on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Borrowdale Area Map & Landmark Card (above details on mobile, right on desktop) -->
+      <div class="order-1 lg:order-2 lg:col-span-7 bg-sky-soft border border-border rounded-3xl overflow-hidden relative min-h-[240px] sm:min-h-[340px] flex flex-col justify-between p-3.5 sm:p-6">
+        <!-- Subtle Map Grid & Road Overlay -->
+        <svg
+          class="absolute inset-0 w-full h-full opacity-60 pointer-events-none"
+          viewBox="0 0 640 360"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M0 90H640M0 180H640M0 270H640M130 0V360M280 0V360M460 0V360" stroke="#CBD5E1" stroke-width="1" />
+          <path d="M-20 290L660 110" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+          <path d="M180 -10L240 370" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+          <path d="M410 175L580 265" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+          <rect x="330" y="75" width="115" height="62" rx="12" fill="#C8F4EE" stroke="#94A3B8" stroke-width="1" />
+        </svg>
+
+        <!-- Top Landmark Badges -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 bg-canvas/95 border border-border px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] font-semibold text-ink shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+            <span>Borrowdale, Harare</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-mint-pill text-mint-ink px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] font-semibold">
+            <span>Next to Sam Levy's Village</span>
+          </span>
+        </div>
+
+        <!-- Center Pin -->
+        <div class="relative z-10 my-auto flex flex-col items-center justify-center py-4 sm:py-6">
+          <div class="bg-canvas border border-border-strong rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-sm flex items-center gap-2 sm:gap-2.5 mb-1.5 sm:mb-2">
+            <span class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">medical_services</span>
+            </span>
+            <div class="leading-tight">
+              <p class="text-[12px] font-bold text-ink">Borrowdale Medical Practice</p>
+              <p class="text-[10px] sm:text-[11px] text-muted">No 3 Dungarvan West Rd</p>
+            </div>
+          </div>
+          <div class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/25"></div>
+        </div>
+
+        <!-- Bottom Directions Strip -->
+        <div class="relative z-10 bg-canvas/95 border border-border rounded-2xl px-3 py-2 sm:p-4 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="text-[11px] sm:text-[12px] text-body">
+            <span class="font-semibold text-ink">Landmark:</span>{' '}
+            <span class="sm:hidden">Next to Sam Levy's Village</span>
+            <span class="hidden sm:inline">Adjacent to Sam Levy's Village, off Borrowdale Road</span>
+          </div>
+          <a
+            href="#book-appointment"
+            class="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-[12px] font-semibold text-primary hover:underline shrink-0"
+          >
+            <span class="sm:hidden">Book</span>
+            <span class="hidden sm:inline">Book Appointment</span>
+            <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
