@@ -1,7 +1,20 @@
 ---
 const whatsappUrl =
   'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+
+const directionsUrl =
+  'https://www.google.com/maps/dir/?api=1&destination=3+Dungarvan+West+Road,+Borrowdale,+Harare,+Zimbabwe';
+
+const mapsViewUrl =
+  'https://www.google.com/maps/search/?api=1&query=3+Dungarvan+West+Road,+Borrowdale,+Harare,+Zimbabwe';
 ---
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+/>
 
 <section id="location" class="py-6 sm:py-12 bg-canvas scroll-mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -94,66 +107,207 @@ const whatsappUrl =
         </div>
       </div>
 
-      <!-- Borrowdale Area Map & Landmark Card (above details on mobile, right on desktop) -->
-      <div class="order-1 lg:order-2 lg:col-span-7 bg-sky-soft border border-border rounded-3xl overflow-hidden relative min-h-[240px] sm:min-h-[340px] flex flex-col justify-between p-3.5 sm:p-6">
-        <!-- Subtle Map Grid & Road Overlay -->
-        <svg
-          class="absolute inset-0 w-full h-full opacity-60 pointer-events-none"
-          viewBox="0 0 640 360"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path d="M0 90H640M0 180H640M0 270H640M130 0V360M280 0V360M460 0V360" stroke="#CBD5E1" stroke-width="1" />
-          <path d="M-20 290L660 110" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
-          <path d="M180 -10L240 370" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
-          <path d="M410 175L580 265" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
-          <rect x="330" y="75" width="115" height="62" rx="12" fill="#C8F4EE" stroke="#94A3B8" stroke-width="1" />
-        </svg>
+      <!-- Real Interactive Borrowdale Street Map Card (above details on mobile, right on desktop) -->
+      <div class="order-1 lg:order-2 lg:col-span-7 bg-sky-soft border border-border rounded-3xl overflow-hidden flex flex-col min-h-[340px] sm:min-h-[420px]">
+        <!-- Interactive Map Viewport -->
+        <div class="relative flex-1 min-h-[280px] sm:min-h-[360px] w-full">
+          <div
+            id="borrowdale-map"
+            class="absolute inset-0 w-full h-full z-0"
+            aria-label="Interactive street map of 3 Dungarvan West Road, Borrowdale, Harare"
+          ></div>
 
-        <!-- Top Landmark Badges -->
-        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 bg-canvas/95 border border-border px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] font-semibold text-ink shadow-xs">
-            <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-            <span>Borrowdale, Harare</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-mint-pill text-mint-ink px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] font-semibold">
-            <span>Next to Sam Levy's Village</span>
-          </span>
-        </div>
+          <!-- Redesigned Floating Place Card (Top-Left) -->
+          <div class="relative z-10 pointer-events-none p-3 sm:p-4 flex items-start justify-between gap-2">
+            <div class="pointer-events-auto bg-canvas/95 backdrop-blur-md border border-border-strong/70 rounded-2xl shadow-lg shadow-ink/10 p-3 sm:p-3.5 max-w-[260px] sm:max-w-[300px] flex flex-col gap-2.5">
+              <div class="flex items-start gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-aqua text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">medical_services</span>
+                </div>
+                <div class="min-w-0 leading-tight">
+                  <p class="text-[12px] sm:text-[13px] font-bold text-ink truncate">Borrowdale Medical Practice</p>
+                  <p class="text-[11px] text-body mt-0.5">3 Dungarvan W Rd, Harare, Zimbabwe</p>
+                </div>
+              </div>
 
-        <!-- Center Pin -->
-        <div class="relative z-10 my-auto flex flex-col items-center justify-center py-4 sm:py-6">
-          <div class="bg-canvas border border-border-strong rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-sm flex items-center gap-2 sm:gap-2.5 mb-1.5 sm:mb-2">
-            <span class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">medical_services</span>
-            </span>
-            <div class="leading-tight">
-              <p class="text-[12px] font-bold text-ink">Borrowdale Medical Practice</p>
-              <p class="text-[10px] sm:text-[11px] text-muted">No 3 Dungarvan West Rd</p>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-pill text-mint-ink text-[10px] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-whatsapp inline-block"></span>
+                  <span>Sam Levy's Village</span>
+                </span>
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 bg-teal text-white text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-teal-hover transition-colors shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">directions</span>
+                  <span>Directions</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Custom Map Controls (Top-Right) -->
+            <div class="pointer-events-auto flex flex-col gap-1.5 shrink-0">
+              <button
+                id="map-zoom-in"
+                type="button"
+                aria-label="Zoom in map"
+                class="w-9 h-9 rounded-xl bg-canvas/95 backdrop-blur-md border border-border-strong/70 text-ink shadow-sm flex items-center justify-center hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+              <button
+                id="map-zoom-out"
+                type="button"
+                aria-label="Zoom out map"
+                class="w-9 h-9 rounded-xl bg-canvas/95 backdrop-blur-md border border-border-strong/70 text-ink shadow-sm flex items-center justify-center hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <button
+                id="map-recenter"
+                type="button"
+                aria-label="Recenter map on clinic"
+                class="w-9 h-9 rounded-xl bg-canvas/95 backdrop-blur-md border border-border-strong/70 text-teal shadow-sm flex items-center justify-center hover:border-primary hover:bg-sky-soft transition-colors cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+              </button>
             </div>
           </div>
-          <div class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/25"></div>
         </div>
 
         <!-- Bottom Directions Strip -->
-        <div class="relative z-10 bg-canvas/95 border border-border rounded-2xl px-3 py-2 sm:p-4 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="bg-canvas border-t border-border px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div class="text-[11px] sm:text-[12px] text-body">
             <span class="font-semibold text-ink">Landmark:</span>{' '}
             <span class="sm:hidden">Next to Sam Levy's Village</span>
             <span class="hidden sm:inline">Adjacent to Sam Levy's Village, off Borrowdale Road</span>
           </div>
           <a
-            href="#book-appointment"
+            href={mapsViewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-[12px] font-semibold text-primary hover:underline shrink-0"
           >
-            <span class="sm:hidden">Book</span>
-            <span class="hidden sm:inline">Book Appointment</span>
-            <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">arrow_forward</span>
+            <span>Open in Google Maps</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
           </a>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<style is:global>
+  .clinic-map-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    position: relative;
+  }
+  .clinic-map-pin-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: rgba(15, 118, 110, 0.25);
+    animation: clinicPinPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .clinic-map-pin-core {
+    position: relative;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    background: #0f766e;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+  @keyframes clinicPinPulse {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.9;
+    }
+    70%,
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+  .leaflet-container {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #e6faf7;
+  }
+  .leaflet-control-attribution {
+    font-size: 9px !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-top-left-radius: 8px;
+  }
+</style>
+
+<script>
+  const CLINIC_COORDS: [number, number] = [-17.7547, 31.09];
+  const INITIAL_ZOOM = 16;
+
+  function loadLeaflet(): Promise<any> {
+    return new Promise((resolve, reject) => {
+      if ((window as any).L) {
+        resolve((window as any).L);
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+      script.crossOrigin = '';
+      script.onload = () => resolve((window as any).L);
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  async function initMap() {
+    const mapEl = document.getElementById('borrowdale-map');
+    if (!mapEl) return;
+
+    try {
+      const L = await loadLeaflet();
+      const map = L.map(mapEl, {
+        center: CLINIC_COORDS,
+        zoom: INITIAL_ZOOM,
+        zoomControl: false,
+        scrollWheelZoom: false,
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19,
+      }).addTo(map);
+
+      const clinicIcon = L.divIcon({
+        className: '',
+        html: `<div class="clinic-map-pin"><span class="clinic-map-pin-pulse"></span><span class="clinic-map-pin-core"><span class="material-symbols-outlined" style="font-size:15px;">medical_services</span></span></div>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
+      });
+
+      L.marker(CLINIC_COORDS, { icon: clinicIcon }).addTo(map);
+
+      document.getElementById('map-zoom-in')?.addEventListener('click', () => map.zoomIn());
+      document.getElementById('map-zoom-out')?.addEventListener('click', () => map.zoomOut());
+      document.getElementById('map-recenter')?.addEventListener('click', () => {
+        map.setView(CLINIC_COORDS, INITIAL_ZOOM, { animate: true });
+      });
+    } catch {
+      // Fallback handled silently if offline
+    }
+  }
+
+  initMap();
+</script>
