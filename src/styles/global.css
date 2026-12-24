@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-subtle: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-ink: #0F172A;
+  --color-body: #475569;
+  --color-muted: #64748B;
+  --color-primary: #0F766E;
+  --color-primary-hover: #115E59;
+  --color-navy: #111827;
+  --color-periwinkle: #D6F5F0;
+  --color-mint-soft: #E8F8EE;
+  --color-sky-soft: #E6FAF7;
+  --color-mint-pill: #BBF7D0;
+  --color-mint-ink: #14532D;
+  --color-whatsapp: #15803D;
+  --color-whatsapp-hover: #166534;
+  --color-aqua: #72DDD2;
+  --color-teal: #0F766E;
+  --color-teal-hover: #115E59;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.hero-gradient {
+  background: linear-gradient(120deg, #E8F8EE 0%, #EFF5FF 52%, #E2EDFF 100%);
+}
+
+[hidden] {
+  display: none !important;
+}
