@@ -1,0 +1,108 @@
+---
+const whatsappUrl =
+  'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+
+const steps = [
+  {
+    step: 'Step 1',
+    icon: 'medical_services',
+    title: 'Choose your service',
+    description:
+      'Select general GP care, a personal consultation, a medical exam, or an authorized yellow fever vaccination.',
+    linkLabel: 'View services',
+    linkHref: '#services',
+    highlight: false,
+  },
+  {
+    step: 'Step 2',
+    icon: 'calendar_month',
+    title: 'Pick a time or message us',
+    description:
+      'Request a slot using the booking form below, call 0785 621 528, or confirm same-day availability on WhatsApp.',
+    linkLabel: 'Book Appointment',
+    linkHref: '#book-appointment',
+    highlight: false,
+  },
+  {
+    step: 'Step 3',
+    icon: 'location_on',
+    title: 'Visit us in Borrowdale',
+    description:
+      "Arrive at No 3 Dungarvan West Rd, right next to Sam Levy's Village, for unhurried care with Dr Mercy Mazvuru.",
+    linkLabel: 'Get directions',
+    linkHref: '#location',
+    highlight: true,
+  },
+];
+---
+
+<section id="booking-steps" class="hidden lg:block py-12 bg-canvas scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-soft lg:bg-transparent lg:px-0 lg:py-0 text-[11px] sm:text-[12px] font-semibold text-primary mb-2">
+          <span>Simple Process</span>
+          <span class="material-symbols-outlined text-[14px] sm:text-[15px]" aria-hidden="true">event_available</span>
+        </div>
+        <h2 class="text-[22px] sm:text-[32px] font-bold leading-snug tracking-tight text-ink">
+          Book your visit in three simple steps
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+        <a
+          href="#book-appointment"
+          class="inline-flex items-center justify-center gap-1.5 bg-teal text-white text-[11px] sm:text-[12px] font-semibold px-3.5 sm:px-5 py-3 sm:py-2.5 rounded-full whitespace-nowrap hover:bg-teal-hover transition-colors"
+        >
+          <span>Book Appointment</span>
+          <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 bg-whatsapp text-white text-[11px] sm:text-[12px] font-semibold px-3.5 sm:px-5 py-3 sm:py-2.5 rounded-full whitespace-nowrap hover:bg-whatsapp-hover transition-colors"
+        >
+          <span class="material-symbols-outlined text-[14px] sm:text-[15px]" aria-hidden="true">chat</span>
+          <span>Book on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+      {
+        steps.map((item) => (
+          <div class="bg-surface border border-border rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-4 h-full hover:border-primary transition-colors">
+            <div class="flex flex-col gap-2.5 sm:gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-aqua text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[19px] sm:text-[20px]" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                </div>
+                <span
+                  class={`px-3 py-1 rounded-full text-[11px] font-semibold ${
+                    item.highlight ? 'bg-mint-pill text-mint-ink' : 'bg-sky-soft text-teal'
+                  }`}
+                >
+                  {item.step}
+                </span>
+              </div>
+              <h3 class="text-[15px] sm:text-[16px] font-bold text-ink">{item.title}</h3>
+              <p class="text-[12px] sm:text-[13px] leading-relaxed text-body">{item.description}</p>
+            </div>
+            <a
+              href={item.linkHref}
+              class="inline-flex items-center gap-1 text-[12px] font-semibold text-primary hover:underline"
+            >
+              <span>{item.linkLabel}</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">
+                arrow_forward
+              </span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
