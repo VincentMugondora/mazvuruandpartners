@@ -3,34 +3,65 @@ const whatsappUrl =
   'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
 ---
 
-<div id="home" class="relative overflow-x-clip bg-canvas">
-  <!-- Subtle Top-Left Decorative Ring (Desktop) -->
+<div id="home" class="relative overflow-x-clip bg-canvas lg:min-h-[620px] xl:min-h-[660px] flex flex-col justify-center">
+  <!-- SVG ClipPath Definition for Slanted Aqua-Mint Hero Image Panel -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <clipPath id="hero-slant-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0 0 H 1 V 0.78 L 0.17 0.955 Q 0.10 0.97 0.088 0.89 L 0 0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Subtle Decorative Rings (Desktop) -->
   <div
-    class="hidden lg:block absolute top-24 left-12 w-24 h-24 rounded-full border-[14px] border-aqua/25 pointer-events-none"
+    class="hidden lg:block absolute top-28 left-8 xl:left-16 w-24 h-24 rounded-full border-[14px] border-aqua/20 pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="hidden lg:block absolute bottom-8 left-8 w-10 h-10 rounded-full border-[6px] border-aqua/15 pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="hidden lg:block absolute bottom-10 right-16 w-10 h-10 rounded-full border-[6px] border-aqua/15 pointer-events-none"
     aria-hidden="true"
   >
   </div>
 
-  <!-- Right-Side Slanted Aqua-Mint Backdrop Shape (Desktop) -->
-  <div class="hidden lg:block absolute top-0 right-0 w-[52%] h-full pointer-events-none" aria-hidden="true">
-    <svg
-      class="w-full h-full"
-      viewBox="0 0 720 640"
-      preserveAspectRatio="none"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path d="M0 0H720V548L130 618C100 622 76 598 70 568L0 0Z" fill="#72DDD2"></path>
-      <circle cx="185" cy="210" r="64" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="18"></circle>
-      <circle cx="670" cy="88" r="56" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="18"></circle>
-    </svg>
+  <!-- Right-Side Slanted Aqua-Mint Clipped Hero Image Panel (Desktop) -->
+  <div
+    class="hidden lg:block absolute top-0 right-0 w-[52%] xl:w-[51%] h-full pointer-events-none z-10"
+    style="clip-path: url(#hero-slant-clip);"
+  >
+    <div class="relative w-full h-full bg-[#6FDDD1] overflow-hidden">
+      <!-- Subtle Translucent White Decorative Rings Inside Aqua Shape -->
+      <div
+        class="absolute top-24 left-[14%] w-32 h-32 rounded-full border-[16px] border-white/25 pointer-events-none"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="absolute -top-6 -right-8 w-36 h-36 rounded-full border-[18px] border-white/25 pointer-events-none"
+        aria-hidden="true"
+      >
+      </div>
+
+      <!-- Medical Team Portrait Flush Inside the Slanted Shape -->
+      <img
+        src="/images/borrowdale_hero_team_mint.jpg"
+        alt="Dr Mercy Mazvuru and medical team at Borrowdale Medical Practice"
+        class="relative z-10 w-full h-full object-cover object-top pt-16 xl:pt-14 pl-8 xl:pl-12"
+      />
+    </div>
   </div>
 
   <!-- Hero Section -->
   <section class="relative z-20 pt-20 pb-8 sm:pt-22 sm:pb-14 lg:pt-28 lg:pb-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
       <!-- Left Column: Status Pill (Mobile), Headline, Subcopy, Mobile Portrait Card, CTAs & Trust Strip -->
-      <div class="lg:col-span-6 flex flex-col items-start">
+      <div class="lg:col-span-6 lg:pr-6 flex flex-col items-start">
         <!-- Mobile Status Pill -->
         <div class="lg:hidden inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-mint-pill text-mint-ink text-[11px] font-semibold mb-3.5">
           <span class="w-2 h-2 rounded-full bg-whatsapp inline-block"></span>
@@ -191,16 +222,8 @@ const whatsappUrl =
         </div>
       </div>
 
-      <!-- Desktop Right Column: Studio Portrait Blended on Aqua-Mint Backdrop (lg+) -->
-      <div class="hidden lg:flex lg:col-span-6 justify-end">
-        <div class="w-full max-w-lg rounded-bl-[44px] overflow-hidden bg-aqua">
-          <img
-            src="/images/borrowdale_hero_team_mint.jpg"
-            alt="Dr Mercy Mazvuru and medical team at Borrowdale Medical Practice"
-            class="w-full h-[420px] object-cover object-top"
-          />
-        </div>
-      </div>
+      <!-- Desktop Right Column Spacer (image sits inside full-bleed slanted right panel) -->
+      <div class="hidden lg:block lg:col-span-6" aria-hidden="true"></div>
     </div>
   </section>
 </div>
