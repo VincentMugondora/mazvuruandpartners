@@ -1,0 +1,272 @@
+---
+const whatsappUrl =
+  'https://wa.me/263785621528?text=Hello%20Borrowdale%20Medical%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+
+const quickServices = [
+  { service: 'General GP Services', title: 'General GP Services', icon: 'medical_services', active: true },
+  { service: 'Medical Consultations', title: 'Medical Consultations', icon: 'clinical_notes', active: false },
+  { service: 'Medical Examinations', title: 'Medical Examinations', icon: 'fact_check', active: false },
+  { service: 'Yellow Fever Vaccination', title: 'Yellow Fever Vaccination', icon: 'vaccines', active: false },
+  { service: 'General GP Services', title: 'Family Care', icon: 'favorite', active: false },
+  { service: 'Medical Consultations', title: 'Doctor in Charge', icon: 'stethoscope', active: false },
+];
+---
+
+<section id="about" class="py-6 sm:py-12 bg-canvas scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+    <!-- Top-Left: Soft Periwinkle Editorial Card -->
+    <div class="lg:col-span-6 bg-periwinkle rounded-3xl p-5 sm:p-8 lg:p-11 flex flex-col justify-between gap-4 sm:gap-6">
+      <div>
+        <h2 class="text-[22px] sm:text-[30px] font-bold leading-snug tracking-tight text-ink mb-2.5 sm:mb-5">
+          Personal, unhurried care in Borrowdale
+        </h2>
+        <p class="text-[12px] sm:text-[14px] leading-relaxed text-body mb-2.5 sm:mb-4">
+          At Borrowdale Medical Practice, Dr Mercy Mazvuru combines her medical training (MBChB UZ) and psychology background (BSc Hons Psychology UZ) to deliver attentive, holistic care for individuals and families.
+        </p>
+        <p class="text-[12px] sm:text-[14px] leading-relaxed text-body">
+          Whether you need a routine GP consultation, an occupational medical exam, or an authorized yellow fever vaccination before international travel, our clinic at No 3 Dungarvan West Rd (next to Sam Levy's Village) welcomes you with calm, confidential service.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3.5 sm:gap-4 pt-2 border-t border-teal/15 lg:border-t-0">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-semibold text-ink tabular-nums">
+          <a href="tel:0785621528" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[15px] sm:text-[16px] text-primary" aria-hidden="true">call</span>
+            <span>0785 621 528</span>
+          </a>
+          <a href="mailto:bmpsurgery@gmail.com" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors break-all">
+            <span class="material-symbols-outlined text-[15px] sm:text-[16px] text-primary" aria-hidden="true">mail</span>
+            <span>bmpsurgery@gmail.com</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
+          <a
+            href="#book-appointment"
+            class="inline-flex items-center justify-center gap-1 bg-primary text-white text-[11px] sm:text-[12px] font-semibold px-3 sm:px-5 py-3 sm:py-2.5 rounded-full whitespace-nowrap hover:bg-primary-hover transition-colors"
+          >
+            <span>Book Appointment</span>
+            <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1 bg-whatsapp text-white text-[11px] sm:text-[12px] font-semibold px-3 sm:px-5 py-3 sm:py-2.5 rounded-full whitespace-nowrap hover:bg-whatsapp-hover transition-colors"
+          >
+            <span class="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">chat</span>
+            <span>Book on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Side-by-Side Clinic Photo Pair (< lg) -->
+    <div class="grid lg:hidden grid-cols-2 gap-3">
+      <img
+        src="/images/facility_consultation.jpg"
+        alt="Borrowdale Medical Practice consultation room"
+        class="w-full h-36 sm:h-52 object-cover rounded-2xl border border-border"
+      />
+      <img
+        src="/images/mc_cta_doctors.jpg"
+        alt="Borrowdale Medical Practice clinical care"
+        class="w-full h-36 sm:h-52 object-cover object-top rounded-2xl border border-border"
+      />
+    </div>
+
+    <!-- Desktop Top-Right Photo Card (lg+) -->
+    <div class="hidden lg:block lg:col-span-6">
+      <img
+        src="/images/facility_consultation.jpg"
+        alt="Borrowdale Medical Practice consultation room"
+        class="w-full h-full min-h-[320px] object-cover rounded-3xl"
+      />
+    </div>
+
+    <!-- Desktop Bottom-Left Photo Card (lg+) -->
+    <div class="hidden lg:block lg:col-span-6">
+      <img
+        src="/images/mc_cta_doctors.jpg"
+        alt="Borrowdale Medical Practice clinical care"
+        class="w-full h-full min-h-[360px] object-cover rounded-3xl"
+      />
+    </div>
+
+    <!-- Bottom-Right: Clean Appointment Booking Form -->
+    <div
+      id="book-appointment"
+      class="lg:col-span-6 bg-surface border border-border lg:bg-canvas lg:border-transparent rounded-3xl p-5 sm:p-6 lg:p-8 flex flex-col justify-center scroll-mt-20"
+    >
+      <div class="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+        <h2 class="text-[20px] sm:text-[28px] font-bold tracking-tight text-ink">
+          Book Appointment
+        </h2>
+        <a
+          href="tel:0785621528"
+          class="lg:hidden inline-flex items-center gap-1 bg-mint-pill text-mint-ink text-[11px] font-semibold px-3 py-1 rounded-full shrink-0 hover:opacity-90 transition-opacity tabular-nums"
+        >
+          <span class="material-symbols-outlined text-[13px]" aria-hidden="true">call</span>
+          <span>Same-Day</span>
+        </a>
+      </div>
+
+      <!-- 6-Icon Quick Service Selector Row -->
+      <div
+        class="grid grid-cols-6 gap-1.5 lg:flex lg:flex-wrap lg:items-center lg:gap-2.5 mb-4 lg:mb-5"
+        role="group"
+        aria-label="Quick service selector"
+      >
+        {
+          quickServices.map((chip) => (
+            <button
+              type="button"
+              data-service={chip.service}
+              title={chip.title}
+              aria-label={chip.title}
+              class={`service-chip h-10 lg:w-9 lg:h-9 rounded-xl lg:rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                chip.active
+                  ? 'border-primary bg-primary/10 text-primary'
+                  : 'border-border bg-canvas lg:bg-surface text-muted hover:border-primary hover:text-primary'
+              }`}
+            >
+              <span class="material-symbols-outlined text-[18px] lg:text-[17px]" aria-hidden="true">
+                {chip.icon}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <form id="booking-form" class="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-12 gap-2.5 lg:gap-3.5">
+        <input
+          type="text"
+          name="fullName"
+          required
+          aria-label="Full Name"
+          placeholder="Full Name"
+          class="col-span-full w-full rounded-xl border border-border bg-canvas lg:bg-surface px-3.5 lg:px-4 py-2.5 lg:py-3 text-[16px] lg:text-[13px] text-ink placeholder:text-muted focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
+        />
+
+        <input
+          type="tel"
+          name="phone"
+          required
+          aria-label="Phone Number"
+          placeholder="Phone (0785 ...)"
+          class="col-span-full lg:col-span-6 w-full rounded-xl border border-border bg-canvas lg:bg-surface px-3.5 lg:px-4 py-2.5 lg:py-3 text-[16px] lg:text-[13px] text-ink placeholder:text-muted focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
+        />
+
+        <select
+          id="service-select"
+          name="service"
+          aria-label="GP Service"
+          class="col-span-1 lg:col-span-6 w-full rounded-xl border border-border bg-canvas lg:bg-surface px-3 lg:px-4 py-2.5 lg:py-3 text-[16px] sm:text-[13px] text-body focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
+        >
+          <option value="General GP Services">General GP Services</option>
+          <option value="Medical Consultations">Medical Consultations</option>
+          <option value="Medical Examinations">Medical Examinations</option>
+          <option value="Yellow Fever Vaccination">Yellow Fever Vaccination</option>
+        </select>
+
+        <div class="col-span-1 lg:col-span-12 flex items-center gap-3">
+          <input
+            type="date"
+            name="preferredDate"
+            aria-label="Preferred Date"
+            class="w-full flex-1 rounded-xl border border-border bg-canvas lg:bg-surface px-3 lg:px-4 py-2.5 lg:py-3 text-[16px] sm:text-[13px] text-body focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
+          />
+          <a
+            href="tel:0785621528"
+            class="hidden lg:inline-flex items-center justify-center gap-1.5 bg-mint-pill text-mint-ink text-[12px] font-semibold px-4 py-3 rounded-full shrink-0 hover:opacity-90 transition-opacity tabular-nums"
+          >
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">call</span>
+            <span>Same-Day</span>
+          </a>
+        </div>
+
+        <div class="col-span-full grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 lg:gap-3 mt-1">
+          <button
+            type="submit"
+            class="w-full bg-primary text-white text-[11px] sm:text-[13px] font-semibold py-3 lg:py-3.5 px-2.5 rounded-full whitespace-nowrap hover:bg-primary-hover transition-colors cursor-pointer"
+          >
+            Book Appointment
+          </button>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-1 lg:gap-2 bg-whatsapp text-white text-[11px] sm:text-[13px] font-semibold py-3 lg:py-3.5 px-2.5 rounded-full whitespace-nowrap hover:bg-whatsapp-hover transition-colors"
+          >
+            <span class="material-symbols-outlined text-[13px] lg:text-[16px]" aria-hidden="true">chat</span>
+            <span>Book on WhatsApp</span>
+          </a>
+        </div>
+
+        <p
+          id="booking-feedback"
+          hidden
+          role="status"
+          aria-live="polite"
+          class="col-span-full text-[12px] font-medium text-mint-ink bg-mint-pill/60 rounded-xl px-4 py-2.5 text-center"
+        >
+          Request received. Our Borrowdale reception will confirm shortly on 0785 621 528.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.service-chip');
+  const serviceLinks = document.querySelectorAll<HTMLAnchorElement>('.service-book-link');
+  const select = document.getElementById('service-select') as HTMLSelectElement | null;
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('booking-feedback');
+
+  function setChipActive(chip: HTMLButtonElement, active: boolean) {
+    if (active) {
+      chip.classList.remove('border-border', 'bg-canvas', 'lg:bg-surface', 'text-muted');
+      chip.classList.add('border-primary', 'bg-primary/10', 'text-primary');
+    } else {
+      chip.classList.remove('border-primary', 'bg-primary/10', 'text-primary');
+      chip.classList.add('border-border', 'bg-canvas', 'lg:bg-surface', 'text-muted');
+    }
+  }
+
+  function activateService(serviceName: string) {
+    if (select) select.value = serviceName;
+    let matched = false;
+    chips.forEach((chip) => {
+      const isMatch = !matched && chip.getAttribute('data-service') === serviceName;
+      if (isMatch) matched = true;
+      setChipActive(chip, isMatch);
+    });
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => setChipActive(c, false));
+      setChipActive(chip, true);
+      const svc = chip.getAttribute('data-service');
+      if (svc && select) select.value = svc;
+    });
+  });
+
+  serviceLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const svc = link.getAttribute('data-book-service');
+      if (svc) activateService(svc);
+    });
+  });
+
+  select?.addEventListener('change', () => {
+    activateService(select.value);
+  });
+
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      feedback.hidden = false;
+    });
+  }
+</script>
