@@ -10,6 +10,29 @@ const quickServices = [
   { service: 'General GP Services', title: 'Family Care', icon: 'favorite', active: false },
   { service: 'Medical Consultations', title: 'Doctor in Charge', icon: 'stethoscope', active: false },
 ];
+
+const serviceOptions = [
+  {
+    value: 'General GP Services',
+    subtitle: 'Primary care, acute & chronic care',
+    icon: 'medical_services',
+  },
+  {
+    value: 'Medical Consultations',
+    subtitle: '1-on-1 with Dr Mercy Mazvuru',
+    icon: 'clinical_notes',
+  },
+  {
+    value: 'Medical Examinations',
+    subtitle: 'Work, school & wellness checks',
+    icon: 'fact_check',
+  },
+  {
+    value: 'Yellow Fever Vaccination',
+    subtitle: 'Official travel certificate',
+    icon: 'vaccines',
+  },
+];
 ---
 
 <section id="about" class="py-6 sm:py-12 bg-canvas scroll-mt-20">
@@ -156,25 +179,184 @@ const quickServices = [
           class="col-span-full lg:col-span-6 w-full rounded-xl border border-border bg-canvas lg:bg-surface px-3.5 lg:px-4 py-2.5 lg:py-3 text-[16px] lg:text-[13px] text-ink placeholder:text-muted focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
         />
 
-        <select
-          id="service-select"
-          name="service"
-          aria-label="GP Service"
-          class="col-span-1 lg:col-span-6 w-full rounded-xl border border-border bg-canvas lg:bg-surface px-3 lg:px-4 py-2.5 lg:py-3 text-[16px] sm:text-[13px] text-body focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
-        >
-          <option value="General GP Services">General GP Services</option>
-          <option value="Medical Consultations">Medical Consultations</option>
-          <option value="Medical Examinations">Medical Examinations</option>
-          <option value="Yellow Fever Vaccination">Yellow Fever Vaccination</option>
-        </select>
+        <!-- Custom GP Service Dropdown -->
+        <div id="service-dropdown" class="relative col-span-1 lg:col-span-6">
+          <input type="hidden" id="service-select" name="service" value="General GP Services" />
+          <button
+            id="service-dropdown-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="service-dropdown-menu"
+            aria-label="Select GP Service"
+            class="w-full h-full rounded-xl border border-border bg-canvas lg:bg-surface px-3 lg:px-3.5 py-2.5 lg:py-2.5 text-left flex items-center justify-between gap-2 hover:border-primary/60 focus:border-primary focus:bg-canvas focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-sky-soft text-teal flex items-center justify-center shrink-0">
+                <span id="service-dropdown-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  medical_services
+                </span>
+              </span>
+              <span id="service-dropdown-label" class="text-[13px] font-medium text-ink truncate">
+                General GP Services
+              </span>
+            </span>
+            <span
+              id="service-dropdown-chevron"
+              class="material-symbols-outlined text-[18px] text-muted shrink-0 transition-transform duration-200"
+              aria-hidden="true"
+            >
+              expand_more
+            </span>
+          </button>
 
+          <div
+            id="service-dropdown-menu"
+            role="listbox"
+            aria-label="GP Services"
+            hidden
+            class="absolute left-0 top-full mt-2 w-full min-w-[250px] sm:min-w-[270px] bg-canvas border border-border-strong/80 rounded-2xl shadow-xl shadow-ink/10 p-1.5 z-50 flex flex-col gap-1"
+          >
+            {
+              serviceOptions.map((option, index) => (
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={index === 0 ? 'true' : 'false'}
+                  data-option-value={option.value}
+                  data-option-icon={option.icon}
+                  class={`service-option w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer ${
+                    index === 0 ? 'bg-sky-soft text-teal' : 'text-ink hover:bg-surface'
+                  }`}
+                >
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span
+                      class={`service-option-badge w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                        index === 0 ? 'bg-aqua text-teal' : 'bg-surface text-primary'
+                      }`}
+                    >
+                      <span class="material-symbols-outlined text-[17px]" aria-hidden="true">
+                        {option.icon}
+                      </span>
+                    </span>
+                    <span class="flex flex-col leading-tight min-w-0">
+                      <span class="text-[13px] font-semibold text-ink truncate">{option.value}</span>
+                      <span class="text-[11px] text-muted mt-0.5 truncate">{option.subtitle}</span>
+                    </span>
+                  </span>
+                  <span
+                    class={`service-option-check material-symbols-outlined text-[17px] text-primary shrink-0 transition-opacity ${
+                      index === 0 ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Custom Preferred Date Calendar Picker -->
         <div class="col-span-1 lg:col-span-12 flex items-center gap-3">
-          <input
-            type="date"
-            name="preferredDate"
-            aria-label="Preferred Date"
-            class="w-full flex-1 rounded-xl border border-border bg-canvas lg:bg-surface px-3 lg:px-4 py-2.5 lg:py-3 text-[16px] sm:text-[13px] text-body focus:border-primary focus:bg-canvas focus:outline-none focus:ring-0"
-          />
+          <div id="date-picker" class="relative w-full flex-1">
+            <input type="hidden" id="preferred-date-input" name="preferredDate" value="" />
+            <button
+              id="date-picker-trigger"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="date-picker-popover"
+              aria-label="Select Preferred Date"
+              class="w-full rounded-xl border border-border bg-canvas lg:bg-surface px-3 lg:px-3.5 py-2.5 text-left flex items-center justify-between gap-2 hover:border-primary/60 focus:border-primary focus:bg-canvas focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all cursor-pointer"
+            >
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-sky-soft text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+                </span>
+                <span id="date-picker-label" class="text-[13px] font-medium text-muted truncate">
+                  Preferred Date
+                </span>
+              </span>
+              <span
+                id="date-picker-chevron"
+                class="material-symbols-outlined text-[18px] text-muted shrink-0 transition-transform duration-200"
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </button>
+
+            <div
+              id="date-picker-popover"
+              role="dialog"
+              aria-label="Choose appointment date"
+              hidden
+              class="absolute right-0 lg:left-0 lg:right-auto top-full mt-2 w-[284px] sm:w-[304px] bg-canvas border border-border-strong/80 rounded-2xl shadow-xl shadow-ink/10 p-3.5 z-50"
+            >
+              <!-- Month Header -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <button
+                  id="cal-prev"
+                  type="button"
+                  aria-label="Previous month"
+                  class="w-8 h-8 rounded-full border border-border bg-surface text-ink flex items-center justify-center hover:border-primary hover:text-primary transition-colors cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <span id="cal-month-label" class="text-[13px] font-bold text-ink tracking-tight"></span>
+                <button
+                  id="cal-next"
+                  type="button"
+                  aria-label="Next month"
+                  class="w-8 h-8 rounded-full border border-border bg-surface text-ink flex items-center justify-center hover:border-primary hover:text-primary transition-colors cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+
+              <!-- Quick-Pick Pills -->
+              <div class="flex items-center justify-between gap-1.5 mb-3 pb-2.5 border-b border-border">
+                <div class="flex items-center gap-1.5">
+                  <button
+                    id="cal-today-btn"
+                    type="button"
+                    class="px-2.5 py-1 rounded-full bg-sky-soft text-teal text-[11px] font-semibold hover:bg-aqua/60 transition-colors cursor-pointer"
+                  >
+                    Today
+                  </button>
+                  <button
+                    id="cal-tomorrow-btn"
+                    type="button"
+                    class="px-2.5 py-1 rounded-full bg-surface border border-border text-body text-[11px] font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
+                  >
+                    Tomorrow
+                  </button>
+                </div>
+                <button
+                  id="cal-clear-btn"
+                  type="button"
+                  class="text-[11px] font-medium text-muted hover:text-ink transition-colors cursor-pointer px-1"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <!-- Weekday Labels -->
+              <div class="grid grid-cols-7 text-center mb-1.5">
+                {
+                  ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
+                    <span class="text-[11px] font-semibold text-muted py-1">{day}</span>
+                  ))
+                }
+              </div>
+
+              <!-- Calendar Days Grid -->
+              <div id="cal-days-grid" class="grid grid-cols-7 gap-y-1 text-center"></div>
+            </div>
+          </div>
+
           <a
             href="tel:0785621528"
             class="hidden lg:inline-flex items-center justify-center gap-1.5 bg-mint-pill text-mint-ink text-[12px] font-semibold px-4 py-3 rounded-full shrink-0 hover:opacity-90 transition-opacity tabular-nums"
@@ -219,7 +401,14 @@ const quickServices = [
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>('.service-chip');
   const serviceLinks = document.querySelectorAll<HTMLAnchorElement>('.service-book-link');
-  const select = document.getElementById('service-select') as HTMLSelectElement | null;
+  const hiddenInput = document.getElementById('service-select') as HTMLInputElement | null;
+  const dropdown = document.getElementById('service-dropdown');
+  const trigger = document.getElementById('service-dropdown-trigger');
+  const menu = document.getElementById('service-dropdown-menu');
+  const triggerLabel = document.getElementById('service-dropdown-label');
+  const triggerIcon = document.getElementById('service-dropdown-icon');
+  const triggerChevron = document.getElementById('service-dropdown-chevron');
+  const options = document.querySelectorAll<HTMLButtonElement>('.service-option');
   const form = document.getElementById('booking-form') as HTMLFormElement | null;
   const feedback = document.getElementById('booking-feedback');
 
@@ -233,8 +422,248 @@ const quickServices = [
     }
   }
 
+  function updateDropdownUI(serviceName: string) {
+    if (hiddenInput) hiddenInput.value = serviceName;
+    if (triggerLabel) triggerLabel.textContent = serviceName;
+
+    options.forEach((opt) => {
+      const val = opt.getAttribute('data-option-value');
+      const icon = opt.getAttribute('data-option-icon');
+      const isSelected = val === serviceName;
+      const badge = opt.querySelector('.service-option-badge');
+      const check = opt.querySelector('.service-option-check');
+
+      opt.setAttribute('aria-selected', String(isSelected));
+      if (isSelected) {
+        if (triggerIcon && icon) triggerIcon.textContent = icon;
+        opt.classList.add('bg-sky-soft', 'text-teal');
+        opt.classList.remove('text-ink', 'hover:bg-surface');
+        badge?.classList.add('bg-aqua', 'text-teal');
+        badge?.classList.remove('bg-surface', 'text-primary');
+        check?.classList.add('opacity-100');
+        check?.classList.remove('opacity-0');
+      } else {
+        opt.classList.remove('bg-sky-soft', 'text-teal');
+        opt.classList.add('text-ink', 'hover:bg-surface');
+        badge?.classList.remove('bg-aqua', 'text-teal');
+        badge?.classList.add('bg-surface', 'text-primary');
+        check?.classList.remove('opacity-100');
+        check?.classList.add('opacity-0');
+      }
+    });
+  }
+
+  function openDropdown() {
+    if (!menu || !trigger) return;
+    closeDatePicker();
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.classList.add('border-primary', 'ring-2', 'ring-primary/15', 'bg-canvas');
+    triggerChevron?.classList.add('rotate-180', 'text-primary');
+  }
+
+  function closeDropdown() {
+    if (!menu || !trigger) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.classList.remove('border-primary', 'ring-2', 'ring-primary/15', 'bg-canvas');
+    triggerChevron?.classList.remove('rotate-180', 'text-primary');
+  }
+
+  // Custom Calendar Date Picker
+  const datePicker = document.getElementById('date-picker');
+  const dateTrigger = document.getElementById('date-picker-trigger');
+  const datePopover = document.getElementById('date-picker-popover');
+  const dateInput = document.getElementById('preferred-date-input') as HTMLInputElement | null;
+  const dateLabel = document.getElementById('date-picker-label');
+  const dateChevron = document.getElementById('date-picker-chevron');
+  const calMonthLabel = document.getElementById('cal-month-label');
+  const calDaysGrid = document.getElementById('cal-days-grid');
+  const calPrev = document.getElementById('cal-prev');
+  const calNext = document.getElementById('cal-next');
+  const calTodayBtn = document.getElementById('cal-today-btn');
+  const calTomorrowBtn = document.getElementById('cal-tomorrow-btn');
+  const calClearBtn = document.getElementById('cal-clear-btn');
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  let viewYear = today.getFullYear();
+  let viewMonth = today.getMonth();
+  let selectedDate: Date | null = null;
+
+  const monthNames = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function formatISO(d: Date) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatReadable(d: Date) {
+    return `${shortDays[d.getDay()]}, ${d.getDate()} ${shortMonths[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function isSameDay(a: Date, b: Date) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function selectDate(d: Date | null) {
+    selectedDate = d;
+    if (d) {
+      if (dateInput) dateInput.value = formatISO(d);
+      if (dateLabel) {
+        dateLabel.textContent = formatReadable(d);
+        dateLabel.classList.remove('text-muted');
+        dateLabel.classList.add('text-ink');
+      }
+      viewYear = d.getFullYear();
+      viewMonth = d.getMonth();
+    } else {
+      if (dateInput) dateInput.value = '';
+      if (dateLabel) {
+        dateLabel.textContent = 'Preferred Date';
+        dateLabel.classList.add('text-muted');
+        dateLabel.classList.remove('text-ink');
+      }
+    }
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    if (!calDaysGrid || !calMonthLabel) return;
+    calMonthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+    calDaysGrid.innerHTML = '';
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('span');
+      empty.className = 'h-8 w-8';
+      calDaysGrid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const cellDate = new Date(viewYear, viewMonth, day);
+      cellDate.setHours(0, 0, 0, 0);
+      const isPast = cellDate < today;
+      const isToday = isSameDay(cellDate, today);
+      const isSelected = selectedDate ? isSameDay(cellDate, selectedDate) : false;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(day);
+      btn.disabled = isPast;
+      btn.setAttribute('aria-label', formatReadable(cellDate));
+
+      let classes =
+        'h-8 w-8 mx-auto rounded-full text-[12px] flex items-center justify-center transition-colors ';
+      if (isPast) {
+        classes += 'text-border-strong opacity-60 cursor-not-allowed';
+      } else if (isSelected) {
+        classes += 'bg-primary text-white font-semibold shadow-xs cursor-pointer';
+      } else if (isToday) {
+        classes += 'ring-1 ring-primary text-primary font-semibold hover:bg-sky-soft cursor-pointer';
+      } else {
+        classes += 'text-ink font-medium hover:bg-sky-soft hover:text-teal cursor-pointer';
+      }
+      btn.className = classes;
+
+      if (!isPast) {
+        btn.addEventListener('click', () => {
+          selectDate(cellDate);
+          closeDatePicker();
+          dateTrigger?.focus();
+        });
+      }
+
+      calDaysGrid.appendChild(btn);
+    }
+  }
+
+  function openDatePicker() {
+    if (!datePopover || !dateTrigger) return;
+    closeDropdown();
+    renderCalendar();
+    datePopover.hidden = false;
+    dateTrigger.setAttribute('aria-expanded', 'true');
+    dateTrigger.classList.add('border-primary', 'ring-2', 'ring-primary/15', 'bg-canvas');
+    dateChevron?.classList.add('rotate-180', 'text-primary');
+  }
+
+  function closeDatePicker() {
+    if (!datePopover || !dateTrigger) return;
+    datePopover.hidden = true;
+    dateTrigger.setAttribute('aria-expanded', 'false');
+    dateTrigger.classList.remove('border-primary', 'ring-2', 'ring-primary/15', 'bg-canvas');
+    dateChevron?.classList.remove('rotate-180', 'text-primary');
+  }
+
+  dateTrigger?.addEventListener('click', () => {
+    if (datePopover?.hidden) {
+      openDatePicker();
+    } else {
+      closeDatePicker();
+    }
+  });
+
+  calPrev?.addEventListener('click', () => {
+    viewMonth -= 1;
+    if (viewMonth < 0) {
+      viewMonth = 11;
+      viewYear -= 1;
+    }
+    renderCalendar();
+  });
+
+  calNext?.addEventListener('click', () => {
+    viewMonth += 1;
+    if (viewMonth > 11) {
+      viewMonth = 0;
+      viewYear += 1;
+    }
+    renderCalendar();
+  });
+
+  calTodayBtn?.addEventListener('click', () => {
+    selectDate(new Date(today));
+    closeDatePicker();
+  });
+
+  calTomorrowBtn?.addEventListener('click', () => {
+    const tmrw = new Date(today);
+    tmrw.setDate(tmrw.getDate() + 1);
+    selectDate(tmrw);
+    closeDatePicker();
+  });
+
+  calClearBtn?.addEventListener('click', () => {
+    selectDate(null);
+    closeDatePicker();
+  });
+
+  renderCalendar();
+
   function activateService(serviceName: string) {
-    if (select) select.value = serviceName;
+    updateDropdownUI(serviceName);
     let matched = false;
     chips.forEach((chip) => {
       const isMatch = !matched && chip.getAttribute('data-service') === serviceName;
@@ -243,12 +672,69 @@ const quickServices = [
     });
   }
 
+  trigger?.addEventListener('click', () => {
+    if (menu?.hidden) {
+      openDropdown();
+    } else {
+      closeDropdown();
+    }
+  });
+
+  trigger?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+      if (menu?.hidden) {
+        e.preventDefault();
+        openDropdown();
+        options[0]?.focus();
+      }
+    }
+  });
+
+  options.forEach((opt, idx) => {
+    opt.addEventListener('click', () => {
+      const val = opt.getAttribute('data-option-value');
+      if (val) activateService(val);
+      closeDropdown();
+      trigger?.focus();
+    });
+
+    opt.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        options[(idx + 1) % options.length]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        options[(idx - 1 + options.length) % options.length]?.focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDropdown();
+        trigger?.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (dropdown && !dropdown.contains(e.target as Node) && menu && !menu.hidden) {
+      closeDropdown();
+    }
+    if (datePicker && !datePicker.contains(e.target as Node) && datePopover && !datePopover.hidden) {
+      closeDatePicker();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (menu && !menu.hidden) closeDropdown();
+      if (datePopover && !datePopover.hidden) closeDatePicker();
+    }
+  });
+
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       chips.forEach((c) => setChipActive(c, false));
       setChipActive(chip, true);
       const svc = chip.getAttribute('data-service');
-      if (svc && select) select.value = svc;
+      if (svc) updateDropdownUI(svc);
     });
   });
 
@@ -257,10 +743,6 @@ const quickServices = [
       const svc = link.getAttribute('data-book-service');
       if (svc) activateService(svc);
     });
-  });
-
-  select?.addEventListener('change', () => {
-    activateService(select.value);
   });
 
   if (form && feedback) {
